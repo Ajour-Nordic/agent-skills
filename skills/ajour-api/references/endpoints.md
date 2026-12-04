@@ -34,7 +34,7 @@ Any scope. Response:
 
 ## GET /locations
 
-`catalog:read`. `data[]`: `id` (integer), `name`, `lastSyncedAt` (newest sales upload).
+`catalog:read`. `data[]`: `id` (integer), `name`, `lastSyncedAt` (newest upload of a sale from the last 7 days, else `null`).
 
 ## GET /product-groups
 
