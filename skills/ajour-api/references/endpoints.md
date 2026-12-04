@@ -14,7 +14,7 @@ Used by `/sales/summary`, `/sales/breakdown`, `/sales` and `/reports/{reportType
 | `productId` | string, repeatable | POS product numbers |
 | `orderType` | `pos`, `online`, `invoice`; repeatable | |
 | `salesperson` | string | name as on the register |
-| `vat` | `include` (default) or `exclude` | |
+| `vat` | `include` (default) or `exclude` | Not for reports. |
 
 ## GET /company
 
@@ -88,9 +88,9 @@ Any scope. Response:
 
 ## GET /sales
 
-`sales:read`. Shared filters, plus `syncedSince`, `limit`, `cursor`. Max 92 days. Sorted by date, then id. Lines with the same `receiptNumber` and `locationId` make one receipt.
+`sales:read`. Shared filters, plus `syncedSince`, `limit`, `cursor`. Max 92 days. Sorted by date, then id. Lines with the same `locationId`, `registerId` and `receiptNumber` make one receipt.
 
-Fields: `id`, `locationId`, `date`, `receiptNumber`, `orderType` (`null` when the register did not send it), `lineType` (`product`, `loyaltyProgramCard`, `badSale`), `product { id, name }` (`null` for lines without a product), `productGroupId`, `quantity`, `unitPrice`, `discount`, `amountInclVat`, `amountExclVat`, `isReturn`, `salesperson`, `clientId` (only with `customers:read`), `syncedAt` (UTC).
+Fields: `id`, `locationId`, `date`, `receiptNumber`, `registerId` (the till), `orderType` (`null` when the register did not send it), `lineType` (`product`, `loyaltyProgramCard`, `badSale`), `product { id, name }` (`null` for lines without a product), `productGroupId`, `quantity`, `unitPrice`, `discount`, `amountInclVat`, `amountExclVat`, `isReturn`, `salesperson`, `clientId` (only with `customers:read`), `syncedAt` (UTC; upload time, or the later correction time).
 
 The sum of `amountInclVat` matches `totalTurnover` of the summary. `vat` has no effect here; each line has both amounts.
 

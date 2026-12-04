@@ -45,7 +45,7 @@ def get(url, **kwargs):
 
 ## Copy all sales lines every night
 
-Store the newest `syncedAt`. Next time, pass it as `syncedSince`, ask for the last few days with `from` and `to`, and follow `nextCursor`. Use `id` to skip lines you already have.
+Before each run, note the current time (UTC). Pass the time you noted at the start of the last run, minus 10 minutes, as `syncedSince`, ask for the last few days with `from` and `to`, and follow `nextCursor`. Save each line by `id`: a corrected line comes again with a new `syncedAt` and replaces the old one. A correction can remove a line, so read the whole period again now and then.
 
 ```python
 import os, requests
